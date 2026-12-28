@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SwiftDrop Logistics | Fast & Reliable Delivery</title>
+
+<meta name="description" content="SwiftDrop Logistics provides reliable courier, road freight, air freight and ocean shipping services.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/lucide@latest" defer></script>
+
+<style>
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+:root {
+    --primary: #07343d;
+    --primary-light: #104b55;
+    --orange: #ff4b25;
+    --white: #ffffff;
+    --light: #f5f8f8;
+    --dark: #172f34;
+    --gray: #718186;
+    --border: #e5ebec;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: 90%;
+    max-width: 1180px;
+    margin: auto;
+}
+
+.section {
+    padding: 100px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading span {
+    color: var(--orange);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(30px, 4vw, 43px);
+    color: var(--primary);
+    margin-top: 12px;
+}
+
+.section-heading p {
+    color: var(--gray);
+    max-width: 570px;
+    margin: 12px auto 0;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 25px;
+    font-weight: 800;
+    border: none;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--orange);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #e63b18;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid white;
+    color: white;
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--primary);
+}
+
+/* =========================
+   TOP BAR
+========================= */
+
+.topbar {
+    background: var(--primary);
+    color: white;
+    padding: 11px 0;
+    font-size: 13px;
+}
+
+.topbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.topbar-info {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.topbar-info span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.topbar-socials {
+    display: flex;
+    gap: 17px;
+}
+
+.topbar-socials a:hover {
+    color: var(--orange);
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,.06);
+}
+
+.nav-content {
+    min-height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    background: var(--primary);
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 50% 50% 50% 8px;
+}
+
+.logo-text {
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+}
+
+.logo-text span {
+    color: var(--orange);
+}
+
+.logo small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--gray);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 29px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--orange);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--primary);
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 650px;
+
+    background:
+    linear-gradient(90deg, rgba(3,35,42,.92), rgba(3,35,42,.45)),
+    url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=2000&q=85');
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 720px;
+    color: white;
+    padding: 100px 0 150px;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 30px;
+    margin-bottom: 22px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.12;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero p {
+    font-size: 17px;
+    color: #e3eeee;
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   TRACKING BOX
+========================= */
+
+.tracking-wrapper {
+    position: relative;
+    margin-top: -85px;
+    z-index: 5;
+}
+
+.tracking-box {
+    background: white;
+    box-shadow: 0 15px 45px rgba(0,0,0,.12);
+    padding: 35px;
+    border-radius: 5px;
+}
+
+.tracking-header {
+    margin-bottom: 22px;
+}
+
+.tracking-header h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    color: var(--primary);
+}
+
+.tracking-header p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.tracking-form {
+    display: flex;
+    gap: 15px;
+}
+
+.tracking-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid var(--border);
+    outline: none;
+    border-radius: 3px;
+}
+
+.tracking-form input:focus {
+    border-color: var(--orange);
+}
+
+.tracking-result {
+    margin-top: 22px;
+    padding: 20px;
+    background: var(--light);
+    display: none;
+    border-left: 4px solid var(--orange);
+}
+
+.tracking-result h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.tracking-result p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* =========================
+   SERVICES
+========================= */
+
+.services {
+    background: var(--light);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: white;
+    overflow: hidden;
+    transition: .3s;
+    box-shadow: 0 5px 25px rgba(0,0,0,.04);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.10);
+}
+
+.service-image {
+    height: 230px;
+    overflow: hidden;
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.service-card:hover img {
+    transform: scale(1.08);
+}
+
+.service-content {
+    padding: 27px;
+}
+
+.service-icon {
+    width: 52px;
+    height: 52px;
+    background: #fff0eb;
+    color: var(--orange);
+    display: grid;
+    place-items: center;
+    margin-bottom: 17px;
+}
+
+.service-content h3 {
+    color: var(--primary);
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.service-content p {
+    color: var(--gray);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.service-link {
+    color: var(--orange);
+    font-weight: 800;
+    font-size: 14px;
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.about-image {
+    position: relative;
+}
+
+.about-image img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.experience-badge {
+    position: absolute;
+    right: -20px;
+    bottom: 30px;
+    background: var(--orange);
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.experience-badge h2 {
+    font-size: 36px;
+}
+
+.about-content > span {
+    color: var(--orange);
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.about-content h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 38px;
+    line-height: 1.2;
+    color: var(--primary);
+    margin: 15px 0 20px;
+}
+
+.about-content p {
+    color: var(--gray);
+    margin-bottom: 20px;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+    margin: 25px 0 30px;
+}
+
+.about-feature {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.about-feature i {
+    color: var(--orange);
+}
+
+/* =========================
+   WHY CHOOSE US
+========================= */
+
+.why-us {
+    background: var(--primary);
+    color: white;
+}
+
+.why-us .section-heading h2 {
+    color: white;
+}
+
+.why-us .section-heading p {
+    color: #c4d5d7;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.why-card {
+    border: 1px solid rgba(255,255,255,.15);
+    padding: 30px 23px;
+    transition: .3s;
+}
+
+.why-card:hover {
+    background: var(--primary-light);
+    transform: translateY(-7px);
+}
+
+.why-icon {
+    color: var(--orange);
+    margin-bottom: 20px;
+}
+
+.why-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.why-card p {
+    color: #c3d3d5;
+    font-size: 14px;
+}
+
+/* =========================
+   HOW IT WORKS
+========================= */
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.step {
+    padding: 20px;
+}
+
+.step-number {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #fff0eb;
+    color: var(--orange);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.step h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.step p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* =========================
+   STATS
+========================= */
+
+.stats {
+    background:
+    linear-gradient(rgba(4,44,52,.91), rgba(4,44,52,.91)),
+    url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=85');
+
+    background-size: cover;
+    background-position: center;
+    padding: 75px 0;
+    color: white;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.stat h2 {
+    font-size: 42px;
+    font-family: 'Manrope', sans-serif;
+    color: var(--orange);
+}
+
+.stat p {
+    font-weight: 600;
+}
+
+/* =========================
+   TESTIMONIALS
+========================= */
+
+.testimonials {
+    background: var(--light);
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.testimonial-card {
+    background: white;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
+
+.stars {
+    color: #ffad22;
+    margin-bottom: 17px;
+    letter-spacing: 3px;
+}
+
+.testimonial-card p {
+    color: var(--gray);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.customer {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.customer-avatar {
+    width: 45px;
+    height: 45px;
+    background: var(--primary);
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+.customer h4 {
+    color: var(--primary);
+}
+
+.customer small {
+    color: var(--gray);
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 50px;
+}
+
+.contact-info h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 34px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.contact-info > p {
+    color: var(--gray);
+    margin-bottom: 30px;
+}
+
+.contact-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.contact-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: #fff0eb;
+    color: var(--orange);
+    display: grid;
+    place-items: center;
+}
+
+.contact-item h4 {
+    color: var(--primary);
+}
+
+.contact-item p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.contact-form {
+    background: var(--light);
+    padding: 35px;
+}
+
+.contact-form h3 {
+    color: var(--primary);
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    background: white;
+    outline: none;
+    border-radius: 3px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--orange);
+}
+
+.form-group textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.form-message {
+    margin-top: 15px;
+    font-size: 14px;
+    color: var(--primary);
+}
+
+/* =========================
+   CALL TO ACTION
+========================= */
+
+.cta {
+    background: var(--orange);
+    padding: 65px 0;
+    color: white;
+}
+
+.cta-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.cta h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 34px;
+    line-height: 1.2;
+}
+
+.cta p {
+    margin-top: 10px;
+}
+
+.cta .btn {
+    background: white;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #04272e;
+    color: white;
+    padding: 75px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.footer-about p {
+    color: #b5c7ca;
+    font-size: 14px;
+    margin: 20px 0;
+}
+
+.footer-logo {
+    color: white;
+}
+
+.footer-column h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.footer-column a {
+    display: block;
+    color: #b5c7ca;
+    margin-bottom: 12px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: var(--orange);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: #b5c7ca;
+    font-size: 13px;
+}
+
+/* =========================
+   BACK TO TOP
+========================= */
+
+.back-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 45px;
+    height: 45px;
+    background: var(--orange);
+    color: white;
+    display: grid;
+    place-items: center;
+    border: none;
+    z-index: 500;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.back-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media(max-width: 950px) {
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid {
+        gap: 35px;
+    }
+}
+
+@media(max-width: 768px) {
+
+    .topbar-socials {
+        display: none;
+    }
+
+    .topbar-content {
+        justify-content: center;
+    }
+
+    .topbar-info {
+        justify-content: center;
+    }
+
+    .nav-content {
+        min-height: 75px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .menu-toggle i {
+        width: 28px;
+        height: 28px;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 5% 20px;
+        box-shadow: 0 15px 20px rgba(0,0,0,.08);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+    }
+
+    .nav-content > .btn {
+        display: none;
+    }
+
+    .hero {
+        min-height: 580px;
+    }
+
+    .hero-content {
+        padding: 80px 0 130px;
+    }
+
+    .tracking-form {
+        flex-direction: column;
+    }
+
+    .tracking-form input,
+    .tracking-form button {
+        width: 100%;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image img {
+        height: 380px;
+    }
+
+    .experience-badge {
+        right: 10px;
+    }
+
+    .steps-grid,
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media(max-width: 520px) {
+
+    .section {
+        padding: 70px 0;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .services-grid,
+    .why-grid,
+    .steps-grid,
+    .stats-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-features {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .contact-form {
+        padding: 22px;
+    }
+
+    .tracking-box {
+        padding: 23px;
+    }
+
+    .cta h2 {
+        font-size: 28px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .topbar-info {
+        gap: 10px;
+        font-size: 11px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+
+    <div class="container topbar-content">
+
+        <div class="topbar-info">
+
+            <span>
+                <i data-lucide="mail"></i>
+                info@swiftdroplogistics.com
+            </span>
+
+            <span>
+                <i data-lucide="phone"></i>
+                +234 800 000 0000
+            </span>
+
+        </div>
+
+        <div class="topbar-socials">
+
+            <a href="#"><i data-lucide="facebook"></i></a>
+            <a href="#"><i data-lucide="instagram"></i></a>
+            <a href="#"><i data-lucide="linkedin"></i></a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <div class="container nav-content">
+
+        <a href="#home" class="logo">
+
+            <div class="logo-icon">
+                <i data-lucide="truck"></i>
+            </div>
+
+            <div class="logo-text">
+                Swift<span>Drop</span>
+                <small>LOGISTICS & COURIER</small>
+            </div>
+
+        </a>
+
+        <div class="nav-links" id="navLinks">
+
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#why-us">Why Choose Us</a>
+            <a href="#contact">Contact</a>
+
+        </div>
+
+        <a href="#tracking" class="btn btn-primary">
+            Track Shipment
+            <i data-lucide="arrow-right"></i>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+            <i data-lucide="menu"></i>
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                Reliable Logistics. Exceptional Service.
+            </div>
+
+            <h1>
+                Moving Your World,
+                <span>One Delivery</span>
+                At A Time.
+            </h1>
+
+            <p>
+                From local deliveries to international freight,
+                SwiftDrop Logistics connects businesses and people
+                with fast, secure and dependable shipping solutions.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#services" class="btn btn-primary">
+                    Explore Our Services
+                    <i data-lucide="arrow-right"></i>
+                </a>
+
+                <a href="#about" class="btn btn-outline">
+                    Discover More
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TRACKING SECTION -->
+
+<section class="tracking-wrapper" id="tracking">
+
+    <div class="container">
+
+        <div class="tracking-box">
+
+            <div class="tracking-header">
+
+                <h2>Track Your Shipment</h2>
+
+                <p>
+                    Enter your tracking number to check your shipment status.
+                </p>
+
+            </div>
+
+            <form class="tracking-form" id="trackingForm">
+
+                <input
+                    type="text"
+                    id="trackingNumber"
+                    placeholder="Enter tracking number (e.g. SWD12345)"
+                    required
+                >
+
+                <button type="submit" class="btn btn-primary">
+                    Track Package
+                    <i data-lucide="search"></i>
+                </button>
+
+            </form>
+
+            <div class="tracking-result" id="trackingResult">
+
+                <h3 id="trackingTitle"></h3>
+
+                <p id="trackingMessage"></p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES SECTION -->
+
+<section class="section services" id="services">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>What We Do</span>
+
+            <h2>Our Logistics Services</h2>
+
+            <p>
+                We provide flexible transportation and delivery
+                solutions designed to keep your business moving.
+            </p>
+
+        </div>
+
+
+        <div class="services-grid">
+
+
+            <div class="service-card">
+
+                <div class="service-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=85"
+                        alt="Road freight delivery truck"
+                    >
+
+                </div>
+
+                <div class="service-content">
+
+                    <div class="service-icon">
+                        <i data-lucide="truck"></i>
+                    </div>
+
+                    <h3>Road Freight</h3>
+
+                    <p>
+                        Dependable road transportation for parcels,
+                        business goods and large shipments across
+                        different destinations.
+                    </p>
+
+                    <a href="#contact" class="service-link">
+                        Learn More →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=85"
+                        alt="Air freight airplane"
+                    >
+
+                </div>
+
+                <div class="service-content">
+
+                    <div class="service-icon">
+                        <i data-lucide="plane"></i>
+                    </div>
+
+                    <h3>Air Freight</h3>
+
+                    <p>
+                        Fast and efficient air transportation for
+                        time-sensitive packages and international
+                        business shipments.
+                    </p>
+
+                    <a href="#contact" class="service-link">
+                        Learn More →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=900&q=85"
+                        alt="Ocean freight shipping containers"
+                    >
+
+                </div>
+
+                <div class="service-content">
+
+                    <div class="service-icon">
+                        <i data-lucide="ship"></i>
+                    </div>
+
+                    <h3>Ocean Freight</h3>
+
+                    <p>
+                        Cost-effective sea freight solutions for
+                        businesses moving goods across international
+                        markets.
+                    </p>
+
+                    <a href="#contact" class="service-link">
+                        Learn More →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="section" id="about">
+
+    <div class="container">
+
+        <div class="about-grid">
+
+            <div class="about-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=85"
+                    alt="Logistics warehouse operations"
+                >
+
+                <div class="experience-badge">
+
+                    <h2>24/7</h2>
+
+                    <p>Customer Support</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="about-content">
+
+                <span>ABOUT OUR COMPANY</span>
+
+                <h2>
+                    Your Trusted Partner In Logistics & Transportation
+                </h2>
+
+                <p>
+                    SwiftDrop Logistics is built around one simple
+                    promise: making deliveries easier, safer and
+                    more dependable.
+                </p>
+
+                <p>
+                    We help individuals and businesses move their
+                    packages and goods through reliable courier
+                    and freight solutions.
+                </p>
+
+
+                <div class="about-features">
+
+                    <div class="about-feature">
+                        <i data-lucide="check-circle"></i>
+                        Reliable Deliveries
+                    </div>
+
+                    <div class="about-feature">
+                        <i data-lucide="check-circle"></i>
+                        Secure Handling
+                    </div>
+
+                    <div class="about-feature">
+                        <i data-lucide="check-circle"></i>
+                        Affordable Solutions
+                    </div>
+
+                    <div class="about-feature">
+                        <i data-lucide="check-circle"></i>
+                        Customer Support
+                    </div>
+
+                </div>
+
+                <a href="#contact" class="btn btn-primary">
+                    Contact Our Team
+                    <i data-lucide="arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+
+<section class="section why-us" id="why-us">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>Why Choose Us</span>
+
+            <h2>Logistics You Can Count On</h2>
+
+            <p>
+                We focus on delivering a smooth shipping experience
+                through dependable service and customer care.
+            </p>
+
+        </div>
+
+
+        <div class="why-grid">
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+                    <i data-lucide="clock" width="38"></i>
+                </div>
+
+                <h3>On-Time Delivery</h3>
+
+                <p>
+                    We understand the importance of time and work
+                    to keep your deliveries moving efficiently.
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+                    <i data-lucide="shield-check" width="38"></i>
+                </div>
+
+                <h3>Secure Shipping</h3>
+
+                <p>
+                    Your packages deserve careful handling
+                    throughout the delivery process.
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+                    <i data-lucide="globe" width="38"></i>
+                </div>
+
+                <h3>Global Reach</h3>
+
+                <p>
+                    Our freight solutions help connect businesses
+                    and customers across destinations.
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+                    <i data-lucide="headphones" width="38"></i>
+                </div>
+
+                <h3>Customer Support</h3>
+
+                <p>
+                    We put customer satisfaction at the centre
+                    of every delivery experience.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>Simple Process</span>
+
+            <h2>How Our Delivery Works</h2>
+
+            <p>
+                Sending a package should be simple.
+                Here is how our delivery process works.
+            </p>
+
+        </div>
+
+
+        <div class="steps-grid">
+
+
+            <div class="step">
+
+                <div class="step-number">01</div>
+
+                <h3>Book A Delivery</h3>
+
+                <p>
+                    Submit your shipment details and delivery request.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">02</div>
+
+                <h3>Package Pickup</h3>
+
+                <p>
+                    Your shipment is prepared for transportation.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">03</div>
+
+                <h3>Track Shipment</h3>
+
+                <p>
+                    Use your tracking number to check its progress.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">04</div>
+
+                <h3>Successful Delivery</h3>
+
+                <p>
+                    Your package reaches its intended destination.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="stats">
+
+    <div class="container">
+
+        <div class="stats-grid">
+
+            <div class="stat">
+
+                <h2>500+</h2>
+
+                <p>Packages Delivered</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h2>100+</h2>
+
+                <p>Happy Customers</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h2>20+</h2>
+
+                <p>Delivery Locations</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h2>24/7</h2>
+
+                <p>Customer Support</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TESTIMONIALS -->
+
+<section class="section testimonials">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>Testimonials</span>
+
+            <h2>What Our Customers Say</h2>
+
+            <p>
+                Great service starts with customer satisfaction.
+            </p>
+
+        </div>
+
+
+        <div class="testimonial-grid">
+
+
+            <div class="testimonial-card">
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    "The delivery process was simple and convenient.
+                    I really appreciate the communication and
+                    professional service."
+                </p>
+
+                <div class="customer">
+
+                    <div class="customer-avatar">JM</div>
+
+                    <div>
+                        <h4>James Miller</h4>
+                        <small>Business Owner</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="testimonial-card">
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    "I needed a dependable delivery solution for
+                    my business. SwiftDrop made the entire process
+                    much easier."
+                </p>
+
+                <div class="customer">
+
+                    <div class="customer-avatar">SA</div>
+
+                    <div>
+                        <h4>Sarah Adams</h4>
+                        <small>Entrepreneur</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="testimonial-card">
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    "Excellent customer service and a smooth
+                    shipping experience. I would recommend
+                    their services."
+                </p>
+
+                <div class="customer">
+
+                    <div class="customer-avatar">DO</div>
+
+                    <div>
+                        <h4>David Okafor</h4>
+                        <small>Customer</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+
+<section class="section" id="contact">
+
+    <div class="container">
+
+        <div class="contact-grid">
+
+
+            <div class="contact-info">
+
+                <span style="color:var(--orange);font-weight:800;">
+                    GET IN TOUCH
+                </span>
+
+                <h2>Let's Move Your Packages Together</h2>
+
+                <p>
+                    Have questions about our services or need
+                    assistance with a delivery? Get in touch
+                    with our team.
+                </p>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i data-lucide="map-pin"></i>
+                    </div>
+
+                    <div>
+                        <h4>Our Location</h4>
+                        <p>Benin City, Edo State, Nigeria</p>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i data-lucide="phone"></i>
+                    </div>
+
+                    <div>
+                        <h4>Phone Number</h4>
+                        <p>+234 800 000 0000</p>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i data-lucide="mail"></i>
+                    </div>
+
+                    <div>
+                        <h4>Email Address</h4>
+                        <p>info@swiftdroplogistics.com</p>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i data-lucide="clock"></i>
+                    </div>
+
+                    <div>
+                        <h4>Working Hours</h4>
+                        <p>Monday - Saturday</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <form class="contact-form" id="contactForm">
+
+                <h3>Send Us A Message</h3>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="name">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Your name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Your email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="phone">Phone Number</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Your phone number"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="service">Select Service</label>
+
+                        <select id="service" required>
+
+                            <option value="">Choose a service</option>
+
+                            <option>Road Freight</option>
+
+                            <option>Air Freight</option>
+
+                            <option>Ocean Freight</option>
+
+                            <option>Courier Delivery</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="message">Your Message</label>
+
+                    <textarea
+                        id="message"
+                        placeholder="Tell us how we can help..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <button type="submit" class="btn btn-primary">
+
+                    Send Message
+
+                    <i data-lucide="send"></i>
+
+                </button>
+
+                <p class="form-message" id="formMessage"></p>
+
+            </form>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+
+<section class="cta">
+
+    <div class="container">
+
+        <div class="cta-content">
+
+            <div>
+
+                <h2>Ready To Ship With Confidence?</h2>
+
+                <p>
+                    Let SwiftDrop Logistics handle your next delivery.
+                </p>
+
+            </div>
+
+            <a href="#contact" class="btn">
+
+                Book A Delivery
+
+                <i data-lucide="arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+
+            <div class="footer-about">
+
+                <a href="#home" class="logo">
+
+                    <div class="logo-icon">
+                        <i data-lucide="truck"></i>
+                    </div>
+
+                    <div class="logo-text footer-logo">
+                        Swift<span>Drop</span>
+                        <small>LOGISTICS & COURIER</small>
+                    </div>
+
+                </a>
+
+                <p>
+                    Moving your world, one delivery at a time.
+                    We provide reliable courier and freight
+                    solutions for individuals and businesses.
+                </p>
+
+                <div class="topbar-socials">
+
+                    <a href="#"><i data-lucide="facebook"></i></a>
+                    <a href="#"><i data-lucide="instagram"></i></a>
+                    <a href="#"><i data-lucide="linkedin"></i></a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Quick Links</h3>
+
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#services">Our Services</a>
+                <a href="#why-us">Why Choose Us</a>
+                <a href="#contact">Contact</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Our Services</h3>
+
+                <a href="#services">Road Freight</a>
+                <a href="#services">Air Freight</a>
+                <a href="#services">Ocean Freight</a>
+                <a href="#services">Courier Delivery</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Contact Us</h3>
+
+                <a href="mailto:info@swiftdroplogistics.com">
+                    Email Us
+                </a>
+
+                <a href="tel:+2348000000000">
+                    Call Us
+                </a>
+
+                <a href="#tracking">
+                    Track Shipment
+                </a>
+
+                <a href="#contact">
+                    Request A Quote
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="year"></span> SwiftDrop Logistics.
+                All Rights Reserved.
+            </p>
+
+            <p>
+                Designed & Developed by BuiltByKelvin.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- BACK TO TOP -->
+
+<button class="back-top" id="backTop" aria-label="Back to top">
+
+    <i data-lucide="arrow-up"></i>
+
+</button>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+// INITIALIZE LUCIDE ICONS
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+});
+
+
+// MOBILE NAVIGATION
+
+const menuToggle = document.getElementById("menuToggle");
+
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+
+    navLinks.classList.toggle("active");
+
+    const isOpen = navLinks.classList.contains("active");
+
+    menuToggle.innerHTML = isOpen
+        ? '<i data-lucide="x"></i>'
+        : '<i data-lucide="menu"></i>';
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+});
+
+
+// CLOSE MOBILE MENU WHEN LINK IS CLICKED
+
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.innerHTML = '<i data-lucide="menu"></i>';
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+    });
+
+});
+
+
+// DEMONSTRATION SHIPMENT TRACKING
+
+const trackingForm = document.getElementById("trackingForm");
+
+const trackingResult = document.getElementById("trackingResult");
+
+trackingForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const trackingNumber = document
+        .getElementById("trackingNumber")
+        .value.trim()
+        .toUpperCase();
+
+    const trackingTitle = document.getElementById("trackingTitle");
+
+    const trackingMessage = document.getElementById("trackingMessage");
+
+
+    if (trackingNumber === "") {
+
+        trackingResult.style.display = "block";
+
+        trackingTitle.textContent = "Tracking Number Required";
+
+        trackingMessage.textContent =
+            "Please enter your shipment tracking number.";
+
+        return;
+
+    }
+
+
+    trackingResult.style.display = "block";
+
+    trackingTitle.textContent = "Tracking Demo";
+
+    trackingMessage.textContent =
+        "Your tracking number is " + trackingNumber +
+        ". This is a demonstration tracking interface. " +
+        "Connect a backend and courier tracking API to retrieve real shipment information.";
+
+});
+
+
+// CONTACT FORM VALIDATION
+
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+
+    const email = document.getElementById("email").value.trim();
+
+    const phone = document.getElementById("phone").value.trim();
+
+    const service = document.getElementById("service").value;
+
+    const message = document.getElementById("message").value.trim();
+
+    const formMessage = document.getElementById("formMessage");
+
+
+    if (!name || !email || !phone || !service || !message) {
+
+        formMessage.textContent = "Please complete all fields.";
+
+        return;
+
+    }
+
+
+    formMessage.textContent =
+        "Thank you, " + name +
+        "! Your details have been validated successfully. " +
+        "Connect a backend or email service to receive submissions.";
+
+    contactForm.reset();
+
+});
+
+
+// BACK TO TOP BUTTON
+
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", function() {
+
+    if (window.scrollY > 400) {
+
+        backTop.classList.add("show");
+
+    } else {
+
+        backTop.classList.remove("show");
+
+    }
+
+});
+
+
+backTop.addEventListener("click", function() {
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+});
+
+
+// AUTOMATIC FOOTER YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
